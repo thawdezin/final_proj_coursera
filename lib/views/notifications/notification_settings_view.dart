@@ -7,8 +7,6 @@ class NotificationSettingsView extends GetView<NotificationService> {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(NotificationService());
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notifications'),
@@ -49,37 +47,32 @@ class NotificationSettingsView extends GetView<NotificationService> {
                           ),
                     ),
                   ),
-                  SwitchListTile(
-                    title: const Text('Push Notifications'),
-                    subtitle: const Text('Receive alerts from the app'),
-                    secondary: const Icon(Icons.notifications_active,
-                        color: Colors.indigo),
-                    value: true,
-                    onChanged: (val) {
-                      Get.snackbar(
-                        'Notifications',
-                        val ? 'Notifications enabled' : 'Notifications disabled',
-                      );
-                    },
-                  ),
+                  Obx(() => SwitchListTile(
+                        title: const Text('Push Notifications'),
+                        subtitle: const Text('Receive alerts from the app'),
+                        secondary: const Icon(Icons.notifications_active,
+                            color: Colors.indigo),
+                        value: controller.isPushEnabled.value,
+                        onChanged: controller.togglePush,
+                      )),
                   const Divider(height: 1),
-                  SwitchListTile(
-                    title: const Text('Sound'),
-                    subtitle: const Text('Play sound for notifications'),
-                    secondary:
-                        const Icon(Icons.volume_up, color: Colors.indigo),
-                    value: true,
-                    onChanged: (val) {},
-                  ),
+                  Obx(() => SwitchListTile(
+                        title: const Text('Sound'),
+                        subtitle: const Text('Play sound for notifications'),
+                        secondary:
+                            const Icon(Icons.volume_up, color: Colors.indigo),
+                        value: controller.isSoundEnabled.value,
+                        onChanged: controller.toggleSound,
+                      )),
                   const Divider(height: 1),
-                  SwitchListTile(
-                    title: const Text('Vibration'),
-                    subtitle: const Text('Vibrate on notification'),
-                    secondary:
-                        const Icon(Icons.vibration, color: Colors.indigo),
-                    value: true,
-                    onChanged: (val) {},
-                  ),
+                  Obx(() => SwitchListTile(
+                        title: const Text('Vibration'),
+                        subtitle: const Text('Vibrate on notification'),
+                        secondary:
+                            const Icon(Icons.vibration, color: Colors.indigo),
+                        value: controller.isVibrationEnabled.value,
+                        onChanged: controller.toggleVibration,
+                      )),
                 ],
               ),
             ),
